@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be Strong Fitness Center | Premier Gym in Burnpur, Asansol</title>
+  <meta name="description" content="Be Strong Fitness Center — Asansol's top-rated gym in Burnpur with expert trainers, modern equipment, and a community that pushes you to be your best. 4.8★ rated." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #e63946;
+      --red-dark: #c1121f;
+      --red-glow: rgba(230,57,70,0.35);
+      --dark: #0a0a0a;
+      --dark2: #111111;
+      --dark3: #1a1a1a;
+      --card: #161616;
+      --text: #f1f1f1;
+      --muted: #888;
+      --border: rgba(255,255,255,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+      color: var(--red);
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--red); color: #fff; border: none; padding: 0.6rem 1.4rem;
+      border-radius: 6px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+      text-decoration: none; transition: background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('hero.png') center/cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.7) 60%, rgba(230,57,70,0.15) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 760px; padding: 8rem 2.5rem 4rem;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(230,57,70,0.15); border: 1px solid rgba(230,57,70,0.4);
+      padding: 0.35rem 1rem; border-radius: 50px; margin-bottom: 1.5rem;
+      font-size: 0.8rem; font-weight: 600; color: var(--red); letter-spacing: 1px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      line-height: 0.95; letter-spacing: 2px;
+      animation: fadeUp 0.7s ease 0.1s both;
+    }
+    .hero h1 span { color: var(--red); }
+    .hero-sub {
+      margin-top: 1.5rem; font-size: 1.1rem; color: #bbb; line-height: 1.7; max-width: 520px;
+      animation: fadeUp 0.7s ease 0.2s both;
+    }
+    .hero-actions {
+      margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.7s ease 0.3s both;
+    }
+    .btn-primary {
+      background: var(--red); color: #fff; padding: 0.85rem 2rem;
+      border-radius: 8px; font-weight: 700; font-size: 1rem; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px var(--red-glow);
+    }
+    .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 8px 32px var(--red-glow); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.2); color: #fff; padding: 0.85rem 2rem;
+      border-radius: 8px; font-weight: 600; font-size: 1rem; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--red); background: rgba(230,57,70,0.08); }
+
+    /* STATS BAR */
+    .stats-bar {
+      background: var(--dark2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 2rem 2.5rem;
+    }
+    .stats-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .stat-item { text-align: center; padding: 0.5rem; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem; color: var(--red); letter-spacing: 1px; line-height: 1;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 0.3rem; }
+
+    /* SECTION */
+    section { padding: 5rem 2.5rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      font-size: 0.75rem; font-weight: 700; color: var(--red); text-transform: uppercase;
+      letter-spacing: 3px; margin-bottom: 0.75rem;
+    }
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.05; margin-bottom: 1rem; }
+    .section-desc { color: var(--muted); font-size: 1rem; line-height: 1.8; max-width: 560px; }
+
+    /* SERVICES */
+    .services-grid { margin-top: 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .service-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 2rem; position: relative; overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--red), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .service-card:hover { transform: translateY(-4px); border-color: rgba(230,57,70,0.3); }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .service-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .service-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-img-wrap { position: relative; border-radius: 16px; overflow: hidden; }
+    .about-img-wrap img { width: 100%; height: 420px; object-fit: cover; display: block; }
+    .about-img-overlay {
+      position: absolute; bottom: 1.5rem; left: 1.5rem;
+      background: rgba(10,10,10,0.85); border: 1px solid var(--border);
+      backdrop-filter: blur(12px); border-radius: 10px; padding: 1rem 1.5rem;
+    }
+    .about-img-overlay .stars { color: #f59e0b; font-size: 1rem; }
+    .about-img-overlay .rating { font-weight: 700; font-size: 1.3rem; }
+    .about-img-overlay .review-count { font-size: 0.75rem; color: var(--muted); }
+    .about-features { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .feature-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .feature-check {
+      width: 28px; height: 28px; border-radius: 50%; background: rgba(230,57,70,0.15);
+      border: 1px solid rgba(230,57,70,0.4); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; color: var(--red); font-size: 0.75rem; font-weight: 700; margin-top: 2px;
+    }
+    .feature-text strong { display: block; font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .feature-text span { color: var(--muted); font-size: 0.85rem; }
+
+    /* TESTIMONIALS */
+    .testimonials-bg { background: var(--dark2); }
+    .testimonials-grid { margin-top: 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .testimonial-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem;
+    }
+    .testimonial-stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 1rem; }
+    .testimonial-text { color: #ccc; font-size: 0.92rem; line-height: 1.75; font-style: italic; }
+    .testimonial-author { margin-top: 1.2rem; display: flex; align-items: center; gap: 0.75rem; }
+    .testimonial-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.85rem; color: #fff;
+    }
+    .testimonial-name { font-weight: 600; font-size: 0.9rem; }
+    .testimonial-meta { font-size: 0.75rem; color: var(--muted); }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(135deg, var(--red-dark), var(--red));
+      padding: 5rem 2.5rem; text-align: center;
+    }
+    .cta-section h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: 1rem; }
+    .cta-section p { color: rgba(255,255,255,0.8); font-size: 1.1rem; margin-bottom: 2.5rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+    .btn-white {
+      background: #fff; color: var(--red-dark); padding: 0.85rem 2.5rem;
+      border-radius: 8px; font-weight: 700; font-size: 1rem; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+
+    /* LOCATION */
+    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; margin-top: 3rem; }
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .contact-icon {
+      width: 44px; height: 44px; background: rgba(230,57,70,0.1); border: 1px solid rgba(230,57,70,0.3);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .contact-value { font-weight: 500; margin-top: 0.2rem; color: var(--text); }
+    .map-embed { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+    .map-embed iframe { width: 100%; height: 300px; border: none; display: block; filter: grayscale(40%) invert(90%) hue-rotate(180deg); }
+
+    /* FOOTER */
+    footer {
+      background: #000; padding: 2rem 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--red); letter-spacing: 2px; }
+    .footer-copy { font-size: 0.8rem; color: var(--muted); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .about-grid, .location-grid { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      nav { padding: 1rem 1.5rem; }
+      section { padding: 3.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">Be Strong</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#location">Location</a></li>
+    </ul>
+    <a href="https://www.google.com/maps/search/?api=1&query=Be%20strong%20fitness%20center&query_place_id=ChIJvQUDsksf9zkRC3wa4--_0a8" class="nav-cta" target="_blank" rel="noopener">Join Now</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">⭐ 4.8 Rated — Burnpur, Asansol</div>
+      <h1>BE <span>STRONG</span><br/>FITNESS</h1>
+      <p class="hero-sub">Transform your body. Strengthen your mind. Join Burnpur's most trusted fitness center and start your journey today with expert coaches by your side.</p>
+      <div class="hero-actions">
+        <a href="https://www.google.com/maps/search/?api=1&query=Be%20strong%20fitness%20center&query_place_id=ChIJvQUDsksf9zkRC3wa4--_0a8" class="btn-primary" target="_blank" rel="noopener">🗺️ Get Directions</a>
+        <a href="#services" class="btn-outline">Explore Programs →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-num">4.8★</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">60+</div>
+        <div class="stat-label">Happy Reviews</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Active Members</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Expert Trainers</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" style="background: var(--dark2);">
+    <div class="section-inner">
+      <div class="about-grid reveal">
+        <div class="about-img-wrap">
+          <img src="hero.png" alt="Be Strong Fitness Center interior" />
+          <div class="about-img-overlay">
+            <div class="stars">★★★★★</div>
+            <div class="rating">4.8 / 5.0</div>
+            <div class="review-count">Based on 60 Google Reviews</div>
+          </div>
+        </div>
+        <div>
+          <p class="section-tag">Our Story</p>
+          <h2 class="section-title">Built for <span style="color:var(--red)">Warriors,</span> Open to All</h2>
+          <p class="section-desc">At Be Strong Fitness Center, we believe every person has the potential to be extraordinary. Located in the heart of Burnpur, Asansol, we've built a community-driven gym where beginners feel welcome and athletes thrive.</p>
+          <div class="about-features">
+            <div class="feature-item">
+              <div class="feature-check">✓</div>
+              <div class="feature-text">
+                <strong>State-of-the-Art Equipment</strong>
+                <span>Premium machines, free weights, and functional training zones</span>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check">✓</div>
+              <div class="feature-text">
+                <strong>Certified Expert Trainers</strong>
+                <span>Personalized coaching for weight loss, muscle gain & more</span>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check">✓</div>
+              <div class="feature-text">
+                <strong>Flexible Membership Plans</strong>
+                <span>Monthly, quarterly & annual plans to fit every budget</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-inner">
+      <p class="section-tag reveal">What We Offer</p>
+      <h2 class="section-title reveal">Programs Designed for <span style="color:var(--red)">Results</span></h2>
+      <p class="section-desc reveal">From strength training to cardio, we have everything you need to reach your fitness goals.</p>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">🏋️</div>
+          <div class="service-title">Strength Training</div>
+          <div class="service-desc">Build muscle and power with our fully equipped free weights zone, squat racks, and guided lifting programs.</div>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🔥</div>
+          <div class="service-title">Cardio & Fat Loss</div>
+          <div class="service-desc">Modern treadmills, bikes, and HIIT programs designed to burn fat and boost your metabolism effectively.</div>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🧘</div>
+          <div class="service-title">Functional Training</div>
+          <div class="service-desc">Improve mobility, balance, and core strength with functional movement training designed for everyday life.</div>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">👤</div>
+          <div class="service-title">Personal Training</div>
+          <div class="service-desc">One-on-one sessions with expert trainers to get a customized workout and nutrition plan tailored for you.</div>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🥊</div>
+          <div class="service-title">Group Classes</div>
+          <div class="service-desc">Energetic group sessions including Zumba, CrossFit, and circuit training to keep you motivated.</div>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🥗</div>
+          <div class="service-title">Diet & Nutrition</div>
+          <div class="service-desc">Expert diet plans and nutrition guidance to complement your workout and accelerate your results.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="testimonials-bg">
+    <div class="section-inner">
+      <p class="section-tag reveal">Member Stories</p>
+      <h2 class="section-title reveal">What Our <span style="color:var(--red)">Members</span> Say</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Best gym in Asansol! The trainers are incredibly knowledgeable and motivating. I've lost 12 kgs in 4 months thanks to the team at Be Strong!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">R</div>
+            <div>
+              <div class="testimonial-name">Rahul Sharma</div>
+              <div class="testimonial-meta">Member since 2022 · Weight Loss Journey</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Amazing atmosphere and super clean facility. The equipment is always well-maintained. This place has completely changed my fitness routine!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">P</div>
+            <div>
+              <div class="testimonial-name">Priya Dey</div>
+              <div class="testimonial-meta">Member since 2023 · Strength Training</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Joined 6 months ago and never looked back. The personal trainer here designed a perfect plan for me. Highly recommend Be Strong to everyone!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">A</div>
+            <div>
+              <div class="testimonial-name">Amit Ghosh</div>
+              <div class="testimonial-meta">Member since 2023 · Muscle Building</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2>READY TO BE STRONG?</h2>
+    <p>Start your fitness journey today. No excuses, no regrets. Join our growing family of champions.</p>
+    <a href="https://www.google.com/maps/search/?api=1&query=Be%20strong%20fitness%20center&query_place_id=ChIJvQUDsksf9zkRC3wa4--_0a8" class="btn-white" target="_blank" rel="noopener">📍 Visit Us Today</a>
+  </div>
+
+  <!-- LOCATION -->
+  <section id="location">
+    <div class="section-inner">
+      <p class="section-tag reveal">Find Us</p>
+      <h2 class="section-title reveal">Visit Our <span style="color:var(--red)">Gym</span></h2>
+      <div class="location-grid">
+        <div class="contact-info reveal">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Address</div>
+              <div class="contact-value">Burnpur, Canteen Para, Near Uttam Cycle, Shyambandh, Asansol, West Bengal 713325</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">⏰</div>
+            <div>
+              <div class="contact-label">Hours</div>
+              <div class="contact-value">Mon–Sat: 5:30 AM – 9:30 PM<br/>Sunday: 6:00 AM – 12:00 PM</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">⭐</div>
+            <div>
+              <div class="contact-label">Rating</div>
+              <div class="contact-value">4.8 stars on Google Maps (60 reviews)</div>
+            </div>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Be%20strong%20fitness%20center&query_place_id=ChIJvQUDsksf9zkRC3wa4--_0a8" class="btn-primary" target="_blank" rel="noopener" style="align-self: flex-start;">🗺️ Open in Google Maps</a>
+        </div>
+        <div class="map-embed reveal">
+          <iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFMBWY&q=Be+Strong+Fitness+Center,Asansol" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Be Strong Fitness</div>
+    <div class="footer-copy">© 2025 Be Strong Fitness Center. All rights reserved. · Burnpur, Asansol, West Bengal</div>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 60);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').style.background =
+        window.scrollY > 50 ? 'rgba(10,10,10,0.98)' : 'rgba(10,10,10,0.85)';
+    });
+
+    // Animate stat numbers
+    function animateCount(el, target, duration = 1500) {
+      let start = 0, step = target / (duration / 16);
+      const interval = setInterval(() => {
+        start = Math.min(start + step, target);
+        el.textContent = (target % 1 === 0 ? Math.floor(start) : start.toFixed(1)) + (el.dataset.suffix || '');
+        if (start >= target) clearInterval(interval);
+      }, 16);
+    }
+  </script>
+</body>
+</html>
